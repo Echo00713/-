@@ -1,0 +1,21 @@
+project:
+  name: ngu800p_tc
+  module: BootROM
+  document_title: ngu800p_tc BootROM 自动化回归测试操作手册
+
+generation:
+  language: zh-CN
+
+inputs:
+  files:
+    - input/project_notes.md
+    - input/jenkins_reference.md
+    - input/docker_reference.md
+    - input/test_record.md
+
+template:
+  path: templates/bootrom_test_manual_template.md
+
+outputs:
+  prompt: output/bootrom_doc_generation_prompt.md
+  markdown: output/bootrom_test_manual.md
