@@ -6,7 +6,7 @@ from pathlib import Path
 import yaml
 
 
-CORE_PROMPT_PATH = Path("prompts/bootrom_doc_prompt.md")
+DEFAULT_PROMPT_PATH = Path("prompts/bootrom_doc_prompt.md")
 
 
 def load_yaml(path):
@@ -32,6 +32,13 @@ def render_template(template, config):
     for placeholder, value in replacements.items():
         rendered = rendered.replace(placeholder, value)
     return rendered
+
+
+def configured_prompt_path(config):
+    prompt_config = config.get("prompt", {})
+    if isinstance(prompt_config, dict) and prompt_config.get("path"):
+        return Path(str(prompt_config["path"]))
+    return DEFAULT_PROMPT_PATH
 
 
 def trust_label(source_path):
@@ -96,7 +103,7 @@ def build_prompt(config_path):
     if not isinstance(input_files, list):
         raise ValueError("配置项 inputs.files 必须是列表")
 
-    core_prompt = read_text(root / CORE_PROMPT_PATH).strip()
+    core_prompt = read_text(root / configured_prompt_path(config)).strip()
     template_path = root / config["template"]["path"]
     template = render_template(read_text(template_path).strip(), config)
     available_sources, missing_sources = collect_sources(root, input_files)
@@ -107,11 +114,15 @@ def build_prompt(config_path):
 
     project = config.get("project", {})
     generation = config.get("generation", {})
+    prompt_config = config.get("prompt", {})
     outputs = config.get("outputs", {})
+    prompt_title = "文档生成完整 Prompt"
+    if isinstance(prompt_config, dict) and prompt_config.get("title"):
+        prompt_title = str(prompt_config["title"])
 
     return "\n\n".join(
         [
-            "# BootROM 文档生成完整 Prompt",
+            f"# {prompt_title}",
             "",
             "## 项目配置",
             "",
@@ -142,7 +153,7 @@ def build_prompt(config_path):
             "## 最终输出要求",
             "",
             "- 请根据以上核心提示词、Markdown 模板和可用资料生成简体中文 Markdown 草稿。",
-            "- 命令、路径、配置 key、环境变量、API 名、Jenkins Job 标识、Docker 镜像名和源码标识必须原样保留。",
+            "- 命令、路径、配置 key、环境变量、API 名、Jenkins Job 标识、Docker 镜像名、源码标识、包名、模块名和文件名必须原样保留。",
             "- 缺失资料和无法确认的项目细节必须标记为 `待确认`。",
             "- 只输出 Markdown 正文，不要输出解释、寒暄或代码围栏。",
         ]
@@ -150,7 +161,7 @@ def build_prompt(config_path):
 
 
 def parse_args(argv):
-    parser = argparse.ArgumentParser(description="Build a complete BootROM documentation prompt.")
+    parser = argparse.ArgumentParser(description="Build a complete documentation prompt.")
     parser.add_argument("--config", required=True, help="Path to config.yaml")
     return parser.parse_args(argv)
 

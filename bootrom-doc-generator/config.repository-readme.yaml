@@ -1,0 +1,24 @@
+project:
+  name: example-repository
+  module: core
+  document_title: example-repository README
+
+generation:
+  language: zh-CN
+
+prompt:
+  title: 代码仓库 README 生成完整 Prompt
+  path: prompts/repository_readme_prompt.md
+
+inputs:
+  files:
+    - input/repository_notes.md
+    - input/jenkins_reference.md
+    - input/docker_reference.md
+
+template:
+  path: templates/repository_readme_template.md
+
+outputs:
+  prompt: output/repository_readme_generation_prompt.md
+  markdown: output/README.generated.md

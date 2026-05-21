@@ -14,6 +14,53 @@ def write_file(path, content):
 
 
 class BuildPromptCliTest(unittest.TestCase):
+    def test_uses_configured_prompt_path_for_repository_readme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_file(root / "prompts" / "bootrom_doc_prompt.md", "BootROM 专用提示词")
+            write_file(root / "prompts" / "repository_readme_prompt.md", "仓库 README 生成提示词")
+            write_file(root / "templates" / "repository_readme.md", "# {{ document_title }}\n## 仓库说明\n")
+            write_file(root / "input" / "repository_notes.md", "代码模块：src/app.py")
+            write_file(
+                root / "config.yaml",
+                "\n".join(
+                    [
+                        "project:",
+                        "  name: demo_repo",
+                        "  module: core",
+                        "  document_title: demo_repo README",
+                        "generation:",
+                        "  language: zh-CN",
+                        "prompt:",
+                        "  path: prompts/repository_readme_prompt.md",
+                        "inputs:",
+                        "  files:",
+                        "    - input/repository_notes.md",
+                        "template:",
+                        "  path: templates/repository_readme.md",
+                        "outputs:",
+                        "  prompt: output/repository_readme_prompt.md",
+                        "  markdown: output/README.generated.md",
+                    ]
+                ),
+            )
+
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "--config", "config.yaml"],
+                cwd=root,
+                text=True,
+                capture_output=True,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
+            generated = (root / "output" / "repository_readme_prompt.md").read_text(encoding="utf-8")
+            self.assertIn("仓库 README 生成提示词", generated)
+            self.assertIn("## 仓库说明", generated)
+            self.assertIn("代码模块：src/app.py", generated)
+            self.assertIn("Markdown 输出路径：`output/README.generated.md`", generated)
+            self.assertNotIn("BootROM 专用提示词", generated)
+
     def test_generates_prompt_with_sources_template_and_language_rules(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
