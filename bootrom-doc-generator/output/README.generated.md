@@ -53,6 +53,49 @@
 - 待确认：模块之间的调用关系、数据流、共享配置和公共依赖。
 - 待确认：对外暴露的 API、CLI 命令、任务入口或服务入口。
 
+### 4.1 模块详情：`core`
+
+#### 职责说明
+
+- 待确认：`core` 模块职责、边界、入口文件和对外能力。
+
+#### 重要字段说明
+
+| 字段 | 内容 | 可信度 | 来源 |
+|---|---|---|---|
+| 模块路径 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 启动入口 | 待确认 | 待确认 | `input/repository_notes.md` |
+| Docker 镜像 | 待确认 | 待确认 | `input/repository_notes.md` |
+| Dockerfile 路径 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 容器启动命令 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 服务端口 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 环境变量 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 配置文件 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 外部依赖 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 数据目录 / 挂载路径 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 日志路径 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 健康检查 | 待确认 | 待确认 | `input/repository_notes.md` |
+| CI/CD Job | 待确认 | 待确认 | `input/repository_notes.md` |
+
+#### 关键代码片段
+
+| 场景 | 文件 / 符号 | 说明 | 可信度 | 来源 |
+|---|---|---|---|---|
+| 启动入口 | 待确认 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 核心函数 / 类 | 待确认 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 配置读取 | 待确认 | 待确认 | 待确认 | `input/repository_notes.md` |
+| 外部调用 | 待确认 | 待确认 | 待确认 | `input/repository_notes.md` |
+
+```text
+待确认：当前输入资料未提供真实代码片段，不能生成示例代码或伪代码。
+```
+
+#### 待确认
+
+- `core` 模块是否需要独立安装、构建、测试、容器运行或部署。
+- `core` 模块的 Docker、配置、端口、环境变量、挂载路径、日志路径和 CI/CD 信息是否来自真实仓库资料。
+- 关键代码片段是否来自真实源码，是否需要脱敏。
+
 ## 5. 快速开始
 
 ### 5.1 环境要求
@@ -129,6 +172,8 @@
 - 资料来源是否完整：待确认
 - 仓库用途是否准确：待确认
 - 目录结构和模块职责是否来自真实仓库：待确认
+- 每个模块后的 Docker、端口、环境变量、配置、挂载路径、日志路径和 CI/CD 字段是否来自真实资料：待确认
+- 关键代码片段是否来自真实源码且已脱敏：待确认
 - 安装、运行、构建、测试命令是否来自真实项目资料：待确认
 - 配置项、环境变量和密钥说明是否安全且准确：待确认
 - CI/CD 信息是否来自真实流水线或官方资料：待确认
